@@ -14,13 +14,18 @@ export const CONTACT = {
    */
   formEndpoint: "",
 
-  /** Public contact email. Shown as a fallback if the form can't send. */
-  email: "",
+  /**
+   * Public contact email. With no formEndpoint, the form opens the visitor's
+   * email app addressed here; with one, it's shown if sending fails.
+   */
+  email: "info@supernova-gaming.com",
 };
 
 export const SOCIAL_LINKS = {
+  facebook: "https://www.facebook.com/share/1BZewf8Wva/",
+  youtube: "https://www.youtube.com/@thesupernovagamingg",
+  tiktok: "https://www.tiktok.com/@thesngshorts",
+  discord: "https://discord.gg/supernova-gaming-602874473007546388",
   instagram: "",
   linkedin: "",
-  youtube: "",
-  discord: "",
 };

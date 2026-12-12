@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { CONTACT } from "@/lib/site";
 
-type SendStatus = "idle" | "sending" | "sent" | "error";
+type SendStatus = "idle" | "sending" | "sent" | "mailto" | "error";
 
 // Floating Rocks for Contact Page
 const FLOATING_ROCKS_CONTACT = [
@@ -75,7 +75,16 @@ export default function ContactPage() {
     if (status === "sending") return;
 
     if (!CONTACT.formEndpoint) {
-      setStatus("error");
+      // No form service yet: hand the message to the visitor's email app.
+      if (!CONTACT.email) {
+        setStatus("error");
+        return;
+      }
+      const name = `${formData.firstName} ${formData.lastName}`.trim();
+      const subject = encodeURIComponent(`Website enquiry from ${name}`);
+      const body = encodeURIComponent(`${formData.message}\n\n${name}\n${formData.email}`);
+      window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`;
+      setStatus("mailto");
       return;
     }
 
@@ -256,6 +265,14 @@ export default function ContactPage() {
               <p role="status" aria-live="polite" className="text-sm sm:mr-auto">
                 {status === "sent" && (
                   <span className="text-emerald-300">MESSAGE SENT. WE&apos;LL BE IN TOUCH SOON.</span>
+                )}
+                {status === "mailto" && (
+                  <span className="text-gray-300">
+                    YOUR EMAIL APP SHOULD OPEN WITH YOUR MESSAGE. IF IT DOESN&apos;T, EMAIL{" "}
+                    <a href={`mailto:${CONTACT.email}`} className="underline hover:text-white">
+                      {CONTACT.email}
+                    </a>
+                  </span>
                 )}
                 {status === "error" && (
                   <span className="text-rose-300">
