@@ -12,7 +12,7 @@ export const CONTACT = {
    * https://formspree.io and paste its endpoint here, e.g.
    * "https://formspree.io/f/abcdwxyz".
    */
-  formEndpoint: "",
+  formEndpoint: "https://formspree.io/f/mkjbjapk",
 
   /**
    * Public contact email. With no formEndpoint, the form opens the visitor's
