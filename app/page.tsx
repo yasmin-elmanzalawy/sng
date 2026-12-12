@@ -16,6 +16,8 @@ import GlowCursor from "../components/GlowCursor";
 export default function Home() {
   const [loading, setLoading] = useState(true);
   const [isMounted, setIsMounted] = useState(false);
+  // True when the page is arriving straight from the warp intro.
+  const [warped, setWarped] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
@@ -35,6 +37,7 @@ export default function Home() {
 
   function finishLoading() {
     sessionStorage.setItem("hasLoaded", "true");
+    setWarped(true);
     setLoading(false);
   }
 
@@ -73,9 +76,11 @@ export default function Home() {
           <Starfield />
           <GlowCursor />
 
-          {/* CONTENT */}
-          <Navbar />
-          <Hero />
+          {/* CONTENT (the top of the page drops out of warp after the intro) */}
+          <div className={warped ? "warp-arrive" : undefined}>
+            <Navbar />
+            <Hero />
+          </div>
           <AboutPlanet />
           <Services />
           <Clients />
@@ -83,6 +88,9 @@ export default function Home() {
 
           {/* VIGNETTE OVERLAY */}
           <div className="pointer-events-none fixed inset-0 z-30 bg-[radial-gradient(ellipse_130%_100%_at_50%_40%,transparent_50%,rgba(0,0,0,0.5)_100%)]" />
+
+          {/* The intro's white flash, fading away as the page arrives */}
+          {warped && <div className="warp-flash-out" aria-hidden="true" />}
         </>
       )}
     </main>
