@@ -606,3 +606,23 @@ body.is-loading footer {
     @apply font-sans;
   }
 }
+/* Warp-jump intro: the page arrives as the flash fades (see components/Loader.tsx) */
+.warp-arrive {
+  animation: warp-arrive 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes warp-arrive {
+  from { opacity: 0; transform: scale(1.25); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.warp-flash-out {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background: radial-gradient(circle, #ffffff 0%, #e9d5ff 40%, #a855f7 100%);
+  animation: warp-flash-out 0.45s ease-out both;
+}
+@keyframes warp-flash-out {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}
