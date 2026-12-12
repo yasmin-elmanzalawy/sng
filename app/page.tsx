@@ -19,21 +19,24 @@ export default function Home() {
 
   useEffect(() => {
     setIsMounted(true);
-    
-    // Check if user already saw loader in this browser session
-    const hasLoaded = sessionStorage.getItem("hasLoaded");
 
-    if (hasLoaded === "true") {
+    // Show the intro once per browser session, and never to visitors who
+    // asked their device to reduce motion.
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || sessionStorage.getItem("hasLoaded") === "true") {
       setLoading(false);
-    } else {
-      const timer = setTimeout(() => {
-        setLoading(false);
-        sessionStorage.setItem("hasLoaded", "true");
-      }, 5000);
-
-      return () => clearTimeout(timer);
+      return;
     }
+
+    // Safety net in case the loader animation never reports completion.
+    const fallback = setTimeout(finishLoading, 6000);
+    return () => clearTimeout(fallback);
   }, []);
+
+  function finishLoading() {
+    sessionStorage.setItem("hasLoaded", "true");
+    setLoading(false);
+  }
 
   // Manage body class for hiding global footer while loader is active
   useEffect(() => {
@@ -61,7 +64,7 @@ export default function Home() {
     <main className="relative min-h-screen overflow-hidden bg-[#05060a] text-white">
       {/* LOADER */}
       {loading ? (
-        <Loader />
+        <Loader onComplete={finishLoading} />
       ) : (
         <>
           {/* BACKGROUND LAYERS */}

@@ -297,12 +297,12 @@ export default function AboutPlanet() {
             loop
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
+            poster="/videos/smallplanet-poster.webp"
             className="w-full h-full object-contain filter drop-shadow-[0_0_25px_rgba(168,85,247,0.5)]"
           >
-            <source src="/about/smallplanet.mov" type='video/mp4; codecs="hvc1"' />
-            <source src="/about/smallplanet.mov" type="video/quicktime" />
-            <source src="/about/smallplanet.mov" type="video/mp4" />
+            <source src="/videos/smallplanet.webm" type="video/webm" />
+            <source src="/videos/smallplanet.mp4" type="video/mp4" />
           </video>
         </div>
 

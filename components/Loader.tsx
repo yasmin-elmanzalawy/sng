@@ -33,6 +33,13 @@ export default function SupernovaLoader({ onComplete }: SupernovaLoaderProps) {
   const ring4Ref      = useRef<HTMLDivElement>(null);
   const animRef       = useRef<number | null>(null);
   const timersRef     = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const finishedRef   = useRef(false);
+  // The animation callbacks are created once on mount, so read the latest
+  // onComplete through a ref rather than the value captured at mount time.
+  const onCompleteRef = useRef(onComplete);
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
   const [stars, setStars] = useState<StarData[]>([]);
 
@@ -47,13 +54,31 @@ export default function SupernovaLoader({ onComplete }: SupernovaLoaderProps) {
     setStars(generatedStars);
 
     startProgressBar();
-    
+
+    // Let visitors skip the intro with a click, tap or key press.
+    const skip = () => finish(300);
+    window.addEventListener("pointerdown", skip);
+    window.addEventListener("keydown", skip);
+
     return () => {
+      window.removeEventListener("pointerdown", skip);
+      window.removeEventListener("keydown", skip);
       if (animRef.current) cancelAnimationFrame(animRef.current);
       timersRef.current.forEach(clearTimeout);
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Fade the loader out, then hand control back to the page (runs once).
+  function finish(fadeMs: number) {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    if (containerRef.current) {
+      containerRef.current.style.transition = `opacity ${fadeMs}ms ease-in-out`;
+      containerRef.current.style.opacity = "0";
+    }
+    setTimeout(() => onCompleteRef.current?.(), fadeMs);
+  }
 
   function addTimer(fn: () => void, delay: number) {
     const t = setTimeout(fn, delay);
@@ -151,7 +176,7 @@ export default function SupernovaLoader({ onComplete }: SupernovaLoaderProps) {
   }
 
   function runExplosionAnimation() {
-    const totalDur   = 2400;
+    const totalDur   = 1600;
     const arrowDur   = 550; // Arrow separation takes only 550ms now!
     let startTime: number | null = null;
     let burstFired   = false;
@@ -233,18 +258,8 @@ export default function SupernovaLoader({ onComplete }: SupernovaLoaderProps) {
       text.style.opacity    = "1";
       text.style.transform  = "translate(-50%,-50%) scale(1)";
 
-      // Hold state context
-      addTimer(() => {
-        if (containerRef.current) {
-          containerRef.current.style.transition = "opacity 1s ease-in-out"; 
-          containerRef.current.style.opacity = "0";
-        }
-        
-        addTimer(() => {
-          onComplete?.();
-        }, 1000);
-
-      }, 1500); 
+      // Brief hold on the logo, then fade out
+      addTimer(() => finish(500), 500);
     }
 
     animRef.current = requestAnimationFrame(tick);

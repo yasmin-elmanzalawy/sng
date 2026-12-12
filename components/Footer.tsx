@@ -4,6 +4,14 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { FaInstagram, FaLinkedin, FaYoutube, FaDiscord } from "react-icons/fa";
+import { SOCIAL_LINKS } from "@/lib/site";
+
+const SOCIALS = [
+  { label: "Instagram", href: SOCIAL_LINKS.instagram, Icon: FaInstagram },
+  { label: "LinkedIn", href: SOCIAL_LINKS.linkedin, Icon: FaLinkedin },
+  { label: "YouTube", href: SOCIAL_LINKS.youtube, Icon: FaYoutube },
+  { label: "Discord", href: SOCIAL_LINKS.discord, Icon: FaDiscord },
+].filter((s) => s.href);
 
 const NAV_LINKS = [
   { label: "HOME", href: "/" },
@@ -164,45 +172,83 @@ export default function Footer() {
             ))}
           </nav>
 
-          {/* Social Links */}
-          <div className="flex items-center gap-4">
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-purple-400 hover:bg-purple-500/20 transition-all duration-200"
-            >
-              <FaInstagram className="w-4 h-4" />
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-purple-400 hover:bg-purple-500/20 transition-all duration-200"
-            >
-              <FaLinkedin className="w-4 h-4" />
-            </a>
-            <a
-              href="https://youtube.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="YouTube"
-              className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-purple-400 hover:bg-purple-500/20 transition-all duration-200"
-            >
-              <FaYoutube className="w-4 h-4" />
-            </a>
-            <a
-              href="https://discord.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Discord"
-              className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-purple-400 hover:bg-purple-500/20 transition-all duration-200"
-            >
-              <FaDiscord className="w-4 h-4" />
-            </a>
+          {/* Social Links (only the ones filled in lib/site.ts) */}
+          {SOCIALS.length > 0 && (
+            <div className="flex items-center gap-4">
+              {SOCIALS.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-purple-400 hover:bg-purple-500/20 transition-all duration-200"
+                >
+                  <Icon className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* =========================================================
+          BOTTOM NAVIGATION & BRAND BAR
+      ========================================================= */}
+      <div className="relative z-20 mt-8 border-t border-white/10 bg-[#100821] py-8 -mb-12">
+        <div className="mx-auto max-w-7xl px-6 flex flex-col lg:flex-row items-center justify-between gap-8">
+          
+          {/* Logo & Brand Info */}
+          <div className="flex items-center gap-4 text-left">
+            <div className="relative w-12 h-12 flex-shrink-0">
+              <Image
+                src="/whitelogo.webp"
+                alt="Supernova Gaming Logo"
+                fill
+                className="object-contain"
+              />
+            </div>
+            <div>
+              <h3 className="square-px text-sm sm:text-base font-extrabold tracking-wider text-white uppercase">
+                SUPERNOVA GAMING
+              </h3>
+              <p className="p-font  text-gray-400 font-light mt-0.5">
+                Powered by Events, Esports, <br className="hidden sm:inline" />
+                and Immersive Experiences
+              </p>
+            </div>
           </div>
+
+          {/* Nav Links */}
+          <nav className="flex flex-wrap items-center justify-center gap-6 sm:gap-8">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="square-px  tracking-wider text-gray-300 hover:text-white hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] transition-all duration-200"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* Social Links (only the ones filled in lib/site.ts) */}
+          {SOCIALS.length > 0 && (
+            <div className="flex items-center gap-4">
+              {SOCIALS.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-purple-400 hover:bg-purple-500/20 transition-all duration-200"
+                >
+                  <Icon className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
