@@ -1,6 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { CONTACT } from "@/lib/site";
+
+type SendStatus = "idle" | "sending" | "sent" | "mailto" | "error";
 
 // Floating Rocks for Contact Page
 const FLOATING_ROCKS_CONTACT = [
@@ -65,9 +68,45 @@ export default function ContactPage() {
     return () => observer.disconnect();
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [status, setStatus] = useState<SendStatus>("idle");
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Contact Form Submitted:", formData);
+    if (status === "sending") return;
+
+    if (!CONTACT.formEndpoint) {
+      // No form service yet: hand the message to the visitor's email app.
+      if (!CONTACT.email) {
+        setStatus("error");
+        return;
+      }
+      const name = `${formData.firstName} ${formData.lastName}`.trim();
+      const subject = encodeURIComponent(`Website enquiry from ${name}`);
+      const body = encodeURIComponent(`${formData.message}\n\n${name}\n${formData.email}`);
+      window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`;
+      setStatus("mailto");
+      return;
+    }
+
+    setStatus("sending");
+    try {
+      const res = await fetch(CONTACT.formEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: `${formData.firstName} ${formData.lastName}`.trim(),
+          email: formData.email,
+          message: formData.message,
+          _replyto: formData.email,
+          _subject: `Website enquiry from ${formData.firstName} ${formData.lastName}`.trim(),
+        }),
+      });
+      if (!res.ok) throw new Error(`Form service responded ${res.status}`);
+      setStatus("sent");
+      setFormData({ firstName: "", lastName: "", email: "", message: "" });
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -131,7 +170,7 @@ export default function ContactPage() {
             }`}
             style={{ transitionDelay: isHeaderVisible ? "300ms" : "0ms" }}
           >
-            YOUR EMAIL ADDRESS WILL NOT BE PUBLISHED. REQUIRED FIELDS ARE REMARKED *
+            YOUR EMAIL ADDRESS WILL NOT BE PUBLISHED. ALL FIELDS ARE REQUIRED
           </p>
 
           {/* Floating Contact Astronaut Image */}
@@ -164,8 +203,11 @@ export default function ContactPage() {
             {/* Row 1: First Name & Last Name */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label className="block mb-2">FIRST NAME</label>
+                <label htmlFor="contact-firstName" className="block mb-2">FIRST NAME</label>
                 <input
+                  id="contact-firstName"
+                  name="firstName"
+                  autoComplete="given-name"
                   type="text"
                   required
                   value={formData.firstName}
@@ -175,8 +217,11 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <label className="block mb-2">LAST NAME</label>
+                <label htmlFor="contact-lastName" className="block mb-2">LAST NAME</label>
                 <input
+                  id="contact-lastName"
+                  name="lastName"
+                  autoComplete="family-name"
                   type="text"
                   required
                   value={formData.lastName}
@@ -188,8 +233,11 @@ export default function ContactPage() {
 
             {/* Row 2: Email */}
             <div>
-              <label className="block mb-2">EMAIL</label>
+              <label htmlFor="contact-email" className="block mb-2">EMAIL</label>
               <input
+                id="contact-email"
+                name="email"
+                autoComplete="email"
                 type="email"
                 required
                 value={formData.email}
@@ -200,8 +248,10 @@ export default function ContactPage() {
 
             {/* Row 3: Message */}
             <div>
-              <label className="block mb-2">MESSAGE</label>
+              <label htmlFor="contact-message" className="block mb-2">MESSAGE</label>
               <textarea
+                id="contact-message"
+                name="message"
                 rows={5}
                 required
                 value={formData.message}
@@ -210,13 +260,40 @@ export default function ContactPage() {
               />
             </div>
 
-            {/* Submit Button */}
-            <div className="mt-2 flex justify-end">
+            {/* Submit Button + status */}
+            <div className="mt-2 flex flex-col-reverse items-stretch gap-4 sm:flex-row sm:items-center sm:justify-end">
+              <p role="status" aria-live="polite" className="text-sm sm:mr-auto">
+                {status === "sent" && (
+                  <span className="text-emerald-300">MESSAGE SENT. WE&apos;LL BE IN TOUCH SOON.</span>
+                )}
+                {status === "mailto" && (
+                  <span className="text-gray-300">
+                    YOUR EMAIL APP SHOULD OPEN WITH YOUR MESSAGE. IF IT DOESN&apos;T, EMAIL{" "}
+                    <a href={`mailto:${CONTACT.email}`} className="underline hover:text-white">
+                      {CONTACT.email}
+                    </a>
+                  </span>
+                )}
+                {status === "error" && (
+                  <span className="text-rose-300">
+                    COULDN&apos;T SEND YOUR MESSAGE.
+                    {CONTACT.email && (
+                      <>
+                        {" "}PLEASE EMAIL{" "}
+                        <a href={`mailto:${CONTACT.email}`} className="underline hover:text-white">
+                          {CONTACT.email}
+                        </a>
+                      </>
+                    )}
+                  </span>
+                )}
+              </p>
               <button
                 type="submit"
-                className="rounded-xl bg-gradient-to-r from-[#8b5cf6] to-[#a855f7] px-8 py-3.5 text-white shadow-[0_0_20px_rgba(168,85,247,0.4)] hover:from-[#7c3aed] hover:to-[#9333ea] hover:shadow-[0_0_30px_rgba(168,85,247,0.6)] transition-all duration-300"
+                disabled={status === "sending"}
+                className="disabled:cursor-wait disabled:opacity-60 rounded-xl bg-gradient-to-r from-[#8b5cf6] to-[#a855f7] px-8 py-3.5 text-white shadow-[0_0_20px_rgba(168,85,247,0.4)] hover:from-[#7c3aed] hover:to-[#9333ea] hover:shadow-[0_0_30px_rgba(168,85,247,0.6)] transition-all duration-300"
               >
-                SEND MESSAGE
+                {status === "sending" ? "SENDING..." : "SEND MESSAGE"}
               </button>
             </div>
           </form>

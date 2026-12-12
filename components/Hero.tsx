@@ -227,13 +227,17 @@ export default function Hero() {
           >
             <video
               className="planet-float-inner"
-              src="/hero/rotatingplanet.mov"
+              poster="/videos/rotatingplanet-poster.webp"
+              preload="metadata"
               autoPlay
               loop
               muted
               playsInline
               draggable={false}
-            />
+            >
+              <source src="/videos/rotatingplanet.webm" type="video/webm" />
+              <source src="/videos/rotatingplanet.mp4" type="video/mp4" />
+            </video>
           </div>
         </div>
 
@@ -241,13 +245,17 @@ export default function Hero() {
         <div className="small-planet-float">
           <video
             className="small-planet-inner"
-            src="/hero/smallplanet.mov"
+            poster="/videos/smallplanet-poster.webp"
+            preload="metadata"
             autoPlay
             loop
             muted
             playsInline
             draggable={false}
-          />
+          >
+            <source src="/videos/smallplanet.webm" type="video/webm" />
+            <source src="/videos/smallplanet.mp4" type="video/mp4" />
+          </video>
         </div>
 
         {/* Clouds */}
