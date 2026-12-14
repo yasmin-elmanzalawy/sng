@@ -31,8 +31,14 @@ export const SOCIAL_LINKS = {
 };
 
 /**
- * Instagram reels shown in the carousel on the About page, in order.
- * Paste each reel's link (e.g. "https://www.instagram.com/reel/ABC123xyz/").
+ * TikTok videos shown in the carousel on the About page, in order.
+ * `views` and `likes` are shown under each video exactly as written
+ * (e.g. "12.4K"); TikTok doesn't share live counts with websites, so update
+ * them here when you want fresh numbers. Leave one empty to hide it.
  * With an empty list the carousel is hidden.
  */
-export const INSTAGRAM_REELS: string[] = [];
+export const TIKTOK_VIDEOS: { url: string; views: string; likes: string }[] = [
+  { url: "https://www.tiktok.com/@thesngshorts/video/7592649509847682324", views: "", likes: "" },
+  { url: "https://www.tiktok.com/@thesngshorts/video/7604530399972166933", views: "", likes: "" },
+  { url: "https://www.tiktok.com/@thesngshorts/video/7579797795742240021", views: "", likes: "" },
+];

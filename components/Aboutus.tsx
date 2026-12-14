@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import InstagramReels from "@/components/InstagramReels";
+import ReelsCarousel from "@/components/ReelsCarousel";
 
 // Floating Rocks for the Main About Section
 const FLOATING_ROCKS_ABOUT = [
@@ -263,8 +263,8 @@ export default function AboutPlanet() {
         </div>
       </section>
 
-      {/* Instagram reels carousel (links in lib/site.ts) */}
-      <InstagramReels />
+      {/* TikTok videos carousel (links and numbers in lib/site.ts) */}
+      <ReelsCarousel />
 
       {/* =========================================================
           2. NUMBERS / STATS SECTION WITH SMALL PLANET
