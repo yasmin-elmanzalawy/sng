@@ -26,6 +26,13 @@ export const SOCIAL_LINKS = {
   youtube: "https://www.youtube.com/@thesupernovagamingg",
   tiktok: "https://www.tiktok.com/@thesngshorts",
   discord: "https://discord.gg/supernova-gaming-602874473007546388",
-  instagram: "",
+  instagram: "https://www.instagram.com/thesngshorts/",
   linkedin: "",
 };
+
+/**
+ * Instagram reels shown in the carousel on the About page, in order.
+ * Paste each reel's link (e.g. "https://www.instagram.com/reel/ABC123xyz/").
+ * With an empty list the carousel is hidden.
+ */
+export const INSTAGRAM_REELS: string[] = [];
