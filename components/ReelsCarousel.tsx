@@ -82,7 +82,7 @@ export default function ReelsCarousel() {
               <div
                 key={reel.id}
                 data-reel
-                className="flex w-[280px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-[#4c1d95]/70 bg-[#0b061d] shadow-[0_0_30px_rgba(168,85,247,0.15)] sm:w-[300px]"
+                className="flex w-[min(280px,calc(100vw-48px))] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-[#4c1d95]/70 bg-[#0b061d] shadow-[0_0_30px_rgba(168,85,247,0.15)] sm:w-[300px]"
               >
                 <iframe
                   src={`https://www.tiktok.com/player/v1/${reel.id}?music_info=1&description=1&rel=0`}
@@ -92,7 +92,7 @@ export default function ReelsCarousel() {
                   allowFullScreen
                   className="block aspect-[9/16] w-full border-0 bg-black"
                 />
-                <div className="flex items-center gap-5 px-4 py-3 text-sm text-gray-200" style={{ fontFamily: "var(--font-poppins), sans-serif" }}>
+                <div className="flex items-center gap-3 whitespace-nowrap px-3 py-3 text-[13px] text-gray-200 sm:gap-5 sm:px-4 sm:text-sm" style={{ fontFamily: "var(--font-poppins), sans-serif" }}>
                   {reel.views && (
                     <span className="inline-flex items-center gap-2">
                       <FaEye className="h-4 w-4 text-[#c084fc]" aria-hidden="true" />
