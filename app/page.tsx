@@ -6,6 +6,7 @@ import Loader from "../components/Loader";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import AboutPlanet from "../components/About";
+import ReelsCarousel from "../components/ReelsCarousel";
 import Services from "../components/Services";
 import Clients from "../components/Clients";
 import Footer from "@/components/Footer";
@@ -82,6 +83,7 @@ export default function Home() {
             <Hero />
           </div>
           <AboutPlanet />
+          <ReelsCarousel />
           <Services />
           <Clients />
           <Footer />
