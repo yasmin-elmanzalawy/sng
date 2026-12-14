@@ -72,7 +72,7 @@ export default function Navbar() {
         }`}
       >
         <nav
-          className={`flex w-full items-center justify-between px-6 transition-all duration-500 md:justify-center md:gap-14 md:px-16 ${
+          className={`flex w-full items-center justify-between px-6 transition-all duration-500 md:justify-center md:gap-5 md:px-5 lg:gap-10 lg:px-10 xl:gap-14 xl:px-16 ${
             scrolled ? "rounded-full py-3 backdrop-blur-xl" : "rounded-none py-6"
           }`}
           style={{
@@ -87,11 +87,13 @@ export default function Navbar() {
           {/* LEFT LINKS */}
           <ul
             className={`hidden items-center md:flex font-extrabold uppercase tracking-wide text-white transition-all duration-500 ${
-              scrolled ? "gap-24 text-sm" : "gap-20 text-base"
+              scrolled
+                ? "md:gap-5 md:text-xs lg:gap-14 lg:text-sm xl:gap-24"
+                : "md:gap-5 md:text-xs lg:gap-12 lg:text-sm xl:gap-20 xl:text-base"
             }`}
           >
             {leftLinks.map((link) => (
-              <li key={link.name} className="group relative">
+              <li key={link.name} className="group relative whitespace-nowrap">
                 <Link
                   href={link.href}
                   className="inline-block transition-colors duration-300 hover:text-purple-300"
@@ -126,11 +128,13 @@ export default function Navbar() {
           {/* RIGHT LINKS */}
           <ul
             className={`hidden items-center md:flex font-extrabold uppercase tracking-wide text-white transition-all duration-500 ${
-              scrolled ? "gap-24 text-sm" : "gap-20 text-base"
+              scrolled
+                ? "md:gap-5 md:text-xs lg:gap-14 lg:text-sm xl:gap-24"
+                : "md:gap-5 md:text-xs lg:gap-12 lg:text-sm xl:gap-20 xl:text-base"
             }`}
           >
             {rightLinks.map((link) => (
-              <li key={link.name} className="group relative">
+              <li key={link.name} className="group relative whitespace-nowrap">
                 <Link
                   href={link.href}
                   className="inline-block transition-colors duration-300 hover:text-purple-300"
