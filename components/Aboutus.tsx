@@ -295,19 +295,23 @@ export default function AboutPlanet() {
 
         {/* Small Planet Element (Top-Left Positioned) */}
         <div className="pointer-events-none absolute top-4 left-[4%] z-30 w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 lg:w-40 lg:h-40 floating-planet">
-          <video
-            ref={videoRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            poster="/videos/smallplanet-poster.webp"
-            className="w-full h-full object-contain filter drop-shadow-[0_0_25px_rgba(168,85,247,0.5)]"
-          >
-            <source src="/videos/smallplanet.webm" type="video/webm" />
-            <source src="/videos/smallplanet.mp4" type="video/mp4" />
-          </video>
+          {/* The video has a black background: clip it to a circle and enlarge it
+              slightly so only the planet shows (it fills ~88% of the frame). */}
+          <div className="h-full w-full overflow-hidden rounded-full shadow-[0_0_25px_rgba(168,85,247,0.5)]">
+            <video
+              ref={videoRef}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              poster="/videos/smallplanet-poster.webp"
+              className="h-full w-full scale-[1.14] object-cover"
+            >
+              <source src="/videos/smallplanet.webm" type="video/webm" />
+              <source src="/videos/smallplanet.mp4" type="video/mp4" />
+            </video>
+          </div>
         </div>
 
         <div className="relative z-20 mx-auto max-w-6xl text-center">
